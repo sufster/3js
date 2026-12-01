@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yusuf Salie: Aspiring DevOps engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:opsz,wght@6..72,400..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --void:#050816; --deep:#0d1330; --ice:#dbe9ff; --dim:#98a6c8; --sun:#ffb347; --line:rgba(219,233,255,.22);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="light"],:root:not([data-theme="light"]){}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(120% 90% at 70% 10%,var(--deep),var(--void) 60%);color:var(--ice);font-family:"Newsreader",Georgia,serif;font-size:1.2rem;line-height:1.6}
+#space{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;animation:fadein 2.2s ease-out both}
+.stop{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:0 8vw}
+.stop.right{justify-content:flex-end}
+.copy{max-width:28rem;text-shadow:0 1px 18px var(--void),0 0 3px var(--void)}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:.95;letter-spacing:-.03em}
+h1{font-size:clamp(3.6rem,13vw,9.5rem);font-weight:800;animation:rise 1.6s .5s cubic-bezier(.2,.7,.2,1) both}
+h2{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:700}
+.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:500;line-height:1.25;color:var(--sun);margin:1.1rem 0 .8rem}
+p{margin:0 0 .9rem;color:var(--ice)}
+.lede{color:var(--dim);font-size:1.3rem;margin-top:1.2rem}
+.hint{display:inline-block;margin-top:1.4rem;color:var(--dim);font-size:1rem;border-top:1px solid var(--line);padding-top:.7rem}
+small{display:block;margin-top:2rem;color:var(--dim);font-size:.95rem}
+ul{list-style:none;margin:1.2rem 0 0;padding:0}
+li{display:flex;flex-direction:column;padding:.7rem 0;border-top:1px solid var(--line)}
+li b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;font-size:1.15rem}
+li span{color:var(--dim);font-size:1rem}
+nav{position:fixed;z-index:2;right:max(1rem,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.9rem}
+nav button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:.6rem;font:500 .9rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--dim)}
+nav button i{width:.6rem;height:.6rem;border-radius:50%;border:1.5px solid var(--dim);transition:background .3s,transform .3s}
+nav button span{opacity:0;transition:opacity .3s}
+nav button:hover span,nav button:focus-visible span,nav button.on span{opacity:1}
+nav button.on{color:var(--ice)}
+nav button.on i{background:var(--sun);border-color:var(--sun);transform:scale(1.35)}
+nav button:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:4px}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(1.5rem)}to{opacity:1;transform:none}}
+.stop{padding-top:5rem;padding-bottom:5rem}
+.copy.wide{max-width:34rem}
+a{color:var(--sun);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:2px}
+li{padding:.55rem 0}
+li span.lk{margin-top:.15rem}
+@media (max-width:760px){
+  .stop,.stop.right{align-items:flex-end;justify-content:flex-start;padding:0 1.4rem 9vh}
+  .copy{background:linear-gradient(to top,rgba(5,8,22,.85),rgba(5,8,22,0));padding:3rem 0 0}
+  nav button span{display:none}
+}
+@media (prefers-reduced-motion:reduce){#space,h1{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+<nav id="nav" aria-label="Destinations"></nav>
+<main id="main"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const STOPS=[
+ {name:'Home',r:5},
+ {name:'About',r:2.2,big:'Semi self-taught, always learning.',txt:'I’m a backend developer in the making, upskilling in Python, Java and SQL and building practical projects in my spare time. I want to grow in machine learning, cloud technology and automation, and qualify as a DevOps engineer.'},
+ {name:'Journey',r:1.5,wide:1,big:'From engineering to code.',list:[
+  ['Diploma in Information Technology','Application Development, CPUT · 2026 – current'],
+  ['Apprentice','Transnet · 2025 – 2026'],
+  ['Intern','Golden Arrow · 2022 – 2023'],
+  ['Intern, QA and automation tester','Life Choices Academy · 2021'],
+  ['Certificate of Completion','Life Choices Academy bootcamp, where machine learning caught my interest · 2020 – 2021'],
+  ['Engineering Certificate (Nated)','False Bay College, mechanical and electrical engineering · 2018 – 2019']]},
+ {name:'Projects',r:4.2,wide:1,big:'Things I’ve built.',list:[
+  ['Weather App','Web app · ReactJS, JavaScript',L('https://weather-hrk9.vercel.app','Live demo')+' · '+L('https://github.com/sufster/weather/tree/main','Source')],
+  ['Kanban board','Web app · ReactJS, HTML',L('https://projflow-111223.vercel.app','Live demo')+' · '+L('https://github.com/sufster/flowbit/tree/main','Source')],
+  ['Face and age detector','Web tool · JavaScript, machine learning',L('https://face-age-eight.vercel.app','Live demo')+' · '+L('https://github.com/sufster/face-age','Source')],
+  ['Classifier','Web app · Machine learning, ReactJS',L('https://classi-img-3acx.vercel.app/','Live demo')+' · '+L('https://github.com/sufster/classi-img/tree/main','Source')],
+  ['Flappy Bird','Game · Unity, C#',L('https://play.unity.com/en/games/d5603d72-fc25-43f1-9b0e-c447b1dca34f/brick-breaker','Play')],
+  ['Snake game','Game · Unity, C#',L('https://play.unity.com/en/games/eace0237-624c-4dbb-b36a-4033dd32cdb7/snake','Play')],
+  ['Class register','Group project · Python. A dictionary of lists holds each class so users can add or remove students.',L('https://onecompiler.com/python/457he96t9','View code')],
+  ['Student results feedback','Solo practice · Java. Loops through an array of students and gives feedback on their results.',L('https://onecompiler.com/java/457heume2','View code')],
+  ['Rewired Recovery marketing material','Group project · Design, for Multimedia Foundations',L('https://cput-portfolio.vercel.app/assets/docs/marketing%20material.pdf','View PDF')]]},
+ {name:'Skills',r:1.8,big:'Tools I reach for.',list:[
+  ['QA and testing','Selenium, manual testing, test documentation and scripts, Postman'],
+  ['Python','AI, machine learning, automation and Flask APIs'],
+  ['Java','Learned during my internship, developed at university'],
+  ['SQL','User data, login verification and optimised queries'],
+  ['Web','HTML, CSS, JavaScript and React'],
+  ['Data and machine learning','Data analytics and ML, discovered at the bootcamp'],
+  ['Unity','Games in C#, learned through YouTube tutorials']]},
+ {name:'Certificates',r:2.8,big:'Proof of learning.',list:[
+  ['Python','',L('https://udemy-certificate.s3.amazonaws.com/image/UC-0c7d4ed8-8e15-41e4-827e-c58e9af0b047.jpg','View certificate')],
+  ['Machine learning','',L('https://udemy-certificate.s3.amazonaws.com/image/UC-0a853097-7ce1-4a90-a051-d904a86bb432.jpg','View certificate')],
+  ['MySQL','',L('https://udemy-certificate.s3.amazonaws.com/image/UC-25ef28c9-6c94-4dac-8d80-40e6f3d42fd4.jpg','View certificate')],
+  ['Artificial intelligence','Completed'],
+  ['Cybersecurity','Completed'],
+  ['More on the way','New certifications in progress']]},
+ {name:'Testimonials',r:2.4,wide:1,big:'What colleagues say.',list:[
+  ['Ethan Lesch · Colleague','“Hardworking, keeps to himself, but always ready to teach and help others excel.”'],
+  ['Godwin Dzvapatsra · Head of Curriculum and Learning','“A joy to work with and a true team player who brings out the best in other students.”'],
+  ['Robyn Lee Harris · Colleague','“Committed and diligent. He takes pride in his work and solves problems quickly and effectively.”'],
+  ['Shane Kolkoto · Colleague','“Always prepared to research new things, and works well in groups and on his own.”']]},
+ {name:'Contact',r:2.6,big:'Let’s talk.',txt:'Get in touch about work, projects or collaboration.',list:[
+  ['Email','<a href="mailto:yusuf.salie96@gmail.com">yusuf.salie96@gmail.com</a>'],
+  ['Phone','<a href="tel:0730419659">073 041 9659</a> · Cape Town, Mitchells Plain'],
+  ['GitHub',L('https://github.com/sufster','github.com/sufster')+' · '+L('https://github.com/yusalie','github.com/yusalie')],
+  ['LinkedIn',L('https://www.linkedin.com/in/yusuf-salie-3240031a2/','linkedin.com/in/yusuf-salie-3240031a2')]]}
+];
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+STOPS.forEach((s,i)=>{
+  const sec=document.createElement('section');
+  sec.className='stop'+(i%2?' right':'');sec.id='s'+i;
+  sec.innerHTML=i===0
+   ?`<div class="copy"><h1>Yusuf Salie</h1><p class="lede">Aspiring DevOps engineer studying Information Technology at CPUT. A semi self-taught developer with a background in quality assurance, automation testing and web development.</p><span class="hint">Scroll to travel through the system.</span></div>`
+   :`<div class="copy${s.wide?' wide':''}"><h2>${s.name}</h2><div class="big">${s.big}</div>${s.txt?`<p>${s.txt}</p>`:''}${s.list?`<ul>${s.list.map(x=>`<li><b>${x[0]}</b>${x[1]?`<span>${x[1]}</span>`:''}${x[2]?`<span class="lk">${x[2]}</span>`:''}</li>`).join('')}</ul>`:''}${i===STOPS.length-1?'<small>© Yusuf Salie. Built with three.js.</small>':''}</div>`;
+  main.appendChild(sec);
+  const b=document.createElement('button');
+  b.setAttribute('aria-label','Go to '+s.name);
+  b.innerHTML=`<span>${s.name}</span><i></i>`;
+  b.onclick=()=>main.children[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  nav.appendChild(b);
+});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dots=[...nav.children];
+function stopF(){const y=scrollY+innerHeight/2,c=[...main.children].map(e=>e.offsetTop+e.offsetHeight/2);if(y<=c[0])return 0;for(let i=0;i<c.length-1;i++)if(y<c[i+1])return i+(y-c[i])/(c[i+1]-c[i]);return c.length-1}
+function dotUpdate(){const a=Math.round(stopF());dots.forEach((d,i)=>d.classList.toggle('on',i===a))}
+addEventListener('scroll',dotUpdate,{passive:true});dotUpdate();
+
+try{
+const SP=60,DIST=16,N=STOPS.length;
+const canvas=document.getElementById('space');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,1,.1,600);
+scene.add(new THREE.AmbientLight(0x2a3a66,.7));
+const sunlight=new THREE.DirectionalLight(0xfff0dc,1.7);sunlight.position.set(-4,3,8);scene.add(sunlight);
+
+const rnd=Math.random;
+function mk(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)}
+function blotch(base,spots,n,lo,hi){return mk(512,256,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);
+  for(let i=0;i<n;i++){g.globalAlpha=.25+rnd()*.5;g.fillStyle=spots[(rnd()*spots.length)|0];g.beginPath();g.ellipse(rnd()*w,rnd()*h,lo+rnd()*hi,(lo+rnd()*hi)*.6,0,0,7);g.fill()}
+  g.globalAlpha=1})}
+function bands(cols){return mk(512,256,(g,w,h)=>{for(let y=0;y<h;){const t=3+rnd()*14;g.fillStyle=cols[(rnd()*cols.length)|0];g.globalAlpha=.55+rnd()*.45;g.fillRect(0,y,w,t);y+=t*.8}
+  g.globalAlpha=.25;for(let i=0;i<60;i++){g.fillStyle=cols[(rnd()*cols.length)|0];g.beginPath();g.ellipse(rnd()*w,rnd()*h,10+rnd()*30,2+rnd()*4,0,0,7);g.fill()}})}
+const earthTex=blotch('#1c5ba6',['#2f8f4e','#4a9a55','#8a7a4a','#eaf3fb'],140,5,26);
+{const g=earthTex.image.getContext('2d');g.fillStyle='#f2f8ff';g.fillRect(0,0,512,14);g.fillRect(0,242,512,14);earthTex.needsUpdate=true}
+const tex=[
+ blotch('#ff9a2e',['#ffd36b','#e8641a','#fff0a8'],260,4,16),
+ earthTex,
+ blotch('#a8532f',['#7a3a22','#c9774a','#5c2c1a'],140,5,24),
+ bands(['#d9b48a','#f1e2c8','#b9814f','#8a5a3a','#e7cfa5']),
+ blotch('#d8b27a',['#e9cf9c','#c29a5f','#f3e2bd'],120,6,22),
+ blotch('#2a5fd0',['#4a86ff','#1b3d99','#7fb0ff'],140,6,24),
+ blotch('#6fd3d0',['#9fe8e4','#4fb5b1','#bff3ef'],110,8,26),
+ bands(['#e6cf9a','#f3e6bf','#c9ad74','#b89a63'])
+];
+function glow(){return mk(256,256,(g)=>{const r=g.createRadialGradient(128,128,10,128,128,128);r.addColorStop(0,'rgba(255,200,110,.95)');r.addColorStop(.35,'rgba(255,150,50,.35)');r.addColorStop(1,'rgba(255,120,30,0)');g.fillStyle=r;g.fillRect(0,0,256,256)})}
+
+const bodies=STOPS.map((s,i)=>{
+  const grp=new THREE.Group();
+  const mat=i===0?new THREE.MeshBasicMaterial({map:tex[i]}):new THREE.MeshStandardMaterial({map:tex[i],roughness:1,metalness:0});
+  const mesh=new THREE.Mesh(new THREE.SphereGeometry(s.r,64,48),mat);
+  grp.add(mesh);
+  if(i===0){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glow(),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));sp.scale.setScalar(s.r*5);grp.add(sp)}
+  if(i===1){grp.add(new THREE.Mesh(new THREE.SphereGeometry(s.r*1.07,48,32),new THREE.MeshBasicMaterial({color:0x4aa3ff,transparent:true,opacity:.22,side:THREE.BackSide})))}
+  if(i===STOPS.length-1){
+    [[1.35,1.75,'#d8c08a',.7],[1.8,2.35,'#b9a173',.5]].forEach(([a,b,c,o])=>{
+      const ring=new THREE.Mesh(new THREE.RingGeometry(s.r*a,s.r*b,128),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,side:THREE.DoubleSide,depthWrite:false}));
+      ring.rotation.x=Math.PI/2;grp.add(ring)});
+    grp.rotation.z=.35;grp.rotation.x=.4;
+  }
+  scene.add(grp);return {grp,mesh};
+});
+
+const starGeo=new THREE.BufferGeometry(),P=[];
+for(let i=0;i<3000;i++)P.push((rnd()-.5)*320,(rnd()-.5)*220,60-rnd()*(SP*N+120));
+starGeo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcfe0ff,size:.55,sizeAttenuation:true,transparent:true,opacity:.85})));
+
+function layout(){
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const wide=cam.aspect>1;
+  bodies.forEach((b,i)=>{const side=i%2?-1:1;
+    b.grp.position.set(wide?side*(STOPS[i].r*.6+4.2):0,wide?0:3.4,-i*SP-DIST)});
+}
+addEventListener('resize',layout);layout();
+
+let cur=0,mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+(function loop(){
+  const target=-stopF()*SP;
+  cur=reduce?target:cur+(target-cur)*.06;
+  cam.position.z=cur;
+  if(!reduce){cam.position.x+=(mx*1.4-cam.position.x)*.04;cam.position.y+=(-my*.9-cam.position.y)*.04;
+    bodies.forEach((b,i)=>b.mesh.rotation.y+=.0018*(i===3?2:1))}
+  cam.lookAt(0,0,cur-20);
+  renderer.render(scene,cam);
+  requestAnimationFrame(loop);
+})();
+}catch(e){console.warn('WebGL unavailable',e)}
+</script>
+</body>
+</html>
